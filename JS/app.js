@@ -1,50 +1,38 @@
-//Login - Video El profe Tech
+// Login - Video El profe Tech
+function login(event) {
+    if (event) event.preventDefault();
 
-function login() {
-
-    //const crea la variable, usuario es variable, documento es que analiza todo el documento buscando por medio del
-    //getElementById el ID que nosotros le indicamos y por ultimo value lee lo que esta escrito dentro del input y lo trae
     const inputUsuario = document.getElementById("usuario");
     const inputContraseña = document.getElementById("contraseña");
 
+    if (!inputUsuario || !inputContraseña) return;
+
     const usuario = inputUsuario.value.trim();
     const contraseña = inputContraseña.value;
-
 
     // Limpia marcas previas antes de validar
     inputUsuario.classList.remove("border-red-500", "ring-2", "ring-red-500/20");
     inputContraseña.classList.remove("border-red-500", "ring-2", "ring-red-500/20");
 
-
-
-    //Entra a una condicon donde lo que escriba el usuario debe ser igual a lo que esta aca para que le permita el ingreso
-    if (usuario == "Cristian" && contraseña == "1234") {
-
-        //sessionStorage.setItem(clave, valor) guarda datos temporales en el navegador del usuario solo mientras dure la pestaña abierta.
-
-        //sessionStorage.setItem("auth", "true"): Guarda una bandera con la clave "auth" y el valor "true" para indicar que el usuario inició sesión (en sessionStorage todo se guarda como texto/string).
+    if (usuario === "Cristian" && contraseña === "1234") {
         sessionStorage.setItem("auth", "true");
-
-        //sessionStorage.setItem("nombre", usuario): Guarda el nombre ingresado por el usuario bajo la clave "nombre" (tomando el valor de la variable usuario).
         sessionStorage.setItem("nombre", usuario);
-
-        //Establece que la entrada si el usuario es valido debe ingresar a la dirección que nosotros le demos
         window.location.href = "index.html";
-
-    }
-
-    else {
+    } else {
         inputUsuario.classList.add("border-red-500", "ring-2", "ring-red-500/20");
         inputContraseña.classList.add("border-red-500", "ring-2", "ring-red-500/20");
     }
 }
 
 function saludo() {
+    // Solo proteger si estamos en index.html (o si existe el elemento del saludo)
+    const spanUsuario = document.getElementById("usuario");
+    const esPaginaIndex = window.location.pathname.endsWith("index.html");
+
     const auth = sessionStorage.getItem("auth");
     const nombreGuardado = sessionStorage.getItem("nombre");
-    const spanUsuario = document.getElementById("usuario");
 
-    if (auth !== "true") {
+    if (esPaginaIndex && auth !== "true") {
         window.location.href = "login.html";
         return;
     }
@@ -54,4 +42,35 @@ function saludo() {
     }
 }
 
+function editor() {
+    const parrafo = document.getElementById("miparrafo");
+    const textarea = document.getElementById("editor");
+
+    // Evita errores si estos elementos no están en la página actual
+    if (!parrafo || !textarea) return;
+
+    const textoOriginal = parrafo.textContent.trim();
+    let cargado = false;
+
+    textarea.addEventListener("focus", () => {
+        if (!cargado && textarea.value === "") {
+            textarea.value = parrafo.textContent.trim();
+            cargado = true;
+        }
+    });
+
+    textarea.addEventListener("input", () => {
+        const nuevoTexto = textarea.value;
+        parrafo.textContent = nuevoTexto;
+
+        if (nuevoTexto.trim() !== textoOriginal && nuevoTexto.length > 0) {
+            parrafo.classList.add("text-orange-400", "drop-shadow-[0_0_10px_rgba(251,146,60,0.55)]");
+        } else {
+            parrafo.classList.remove("text-orange-400", "drop-shadow-[0_0_10px_rgba(251,146,60,0.55)]");
+        }
+    });
+}
+
+// Ejecutar funciones según los elementos presentes en la página
 saludo();
+editor();

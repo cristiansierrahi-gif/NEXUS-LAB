@@ -9,24 +9,47 @@
     <title>NEXUS LAB</title>
 </head>
 
-<body>
-    <header>
-        <div id="Logo" class="flex flex-row items-center">
-            <span class="material-symbols-outlined">experiment</span>
-            <h1>NEXUS LAB</h1>
-        </div>
-        <ul>
-            <li><a href="#inicio"></a>Inicio</li>
-            <li><a href="HTML/Laboratorio.html">Laboratorio</a></li>
-            <li><a href="HTML/Ejercicios.html"></a>Ejercicios</li>
-            <li><a href="HTML/Acerca.html"></a>Acerca del proyecto</li>
-        </ul>
-        <span class="material-symbols-outlined">radio_button_partial</span>
-        <p>Estado actual</p>
-    </header>
-    <main>
-        <h2 id="saludo">Bienvenid@ <span id="usuario">nombre</span></h2>
+<body class="bg-[#0B1120]">
+    <header class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[min(1280px,calc(100%-2rem))]">
 
+        <nav class="flex items-center justify-between  gap-6 px-5 py-3 rounded-2xl
+        bg-[#0f1013]/75 backdrop-blur-md backdrop-saturate-150
+        border border-white/10
+        shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_12px_32px_rgba(0,0,0,0.45)]">
+
+            <div id="Logo" class="flex flex-row items-center text-[#F8FAFC]">
+                <span class="material-symbols-outlined">experiment</span>
+                <h1>NEXUS LAB</h1>
+            </div>
+
+            <ul class="flex space-x-4 text-[#F8FAFC]">
+                <li class=" font-medium text-gray-700 hover:text-black dark:text-gray-300 dark:hover:text-white">
+                    <a href="#inicio">Inicio</a>
+                </li>
+                <li><a href="HTML/Laboratorio.html">Laboratorio</a></li>
+                <li><a href="HTML/Ejercicios.html"></a>Ejercicios</li>
+                <li><a href="HTML/Acerca.html"></a>Acerca del proyecto</li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="pt-28 px-4"pb-12 sm:px-6 lg:px-8>
+        <section class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+            <div class="space-y-4">
+            <h2 id="saludo" class=" text-start text-6xl font-semibold text-[#F8FAFC]">Bienvenid@ <span id="usuario">nombre</span></h2>
+            <p id="miparrafo" class="text-start text-3xl font-mono text-[#F8FAFC]">Bienvenido a un espacio donde puedes concoer funciones de JavaScript, que te diviertas.</p>
+            </div>
+
+            <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-6 backdrop-blur-md">
+                <h2 class=" text-center text-3xl font-semibold text-[#F8FAFC] p-5" >Intenta cambiar el texto</h2>
+
+
+                <div class="flex flex-col justify-self-autocenter text-[#F8FAFC]">
+                <label for="editor" class="text">Edita el texto aca:</label>
+                <textarea id="editor" class="rounded-2xl bg-white/[0.04] border border-white/10 p-6 backdrop-blur-md"></textarea>
+                </div>
+            </div>
+        </section>
     </main>
 
     <script src="./JS/app.js" defer></script>
