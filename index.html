@@ -4,27 +4,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NEXUS LAB</title>
-
-    <!--Links Recursos-->
-    <script src="https://jsdelivr.net"></script>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="./JS/app.js"></script>
+    <title>NEXUS LAB</title>
 </head>
 
 <body>
-    <main>
-        <header>
+    <header>
+        <div id="Logo" class="flex flex-row items-center">
             <span class="material-symbols-outlined">experiment</span>
             <h1>NEXUS LAB</h1>
-            <ul>
-                <li><a href="#inicio"></a>Inicio</li>
-                <li><a href="HTML/Laboratorio.html">Laboratorio</a></li>
-                <li><a href="HTML/Ejercicios.html"></a>Ejercicios</li>
-                <li><a href="HTML/Acerca.html"></a>Acerca del proyecto</li>
-            </ul>
-            <span class="material-symbols-outlined">radio_button_partial</span>
-            <p>Estado actual</p>
-        </header>
+        </div>
+        <ul>
+            <li><a href="#inicio"></a>Inicio</li>
+            <li><a href="HTML/Laboratorio.html">Laboratorio</a></li>
+            <li><a href="HTML/Ejercicios.html"></a>Ejercicios</li>
+            <li><a href="HTML/Acerca.html"></a>Acerca del proyecto</li>
+        </ul>
+        <span class="material-symbols-outlined">radio_button_partial</span>
+        <p>Estado actual</p>
+    </header>
+    <main>
+        <h2 id="saludo">Bienvenid@ <span id="usuario">nombre</span></h2>
+
     </main>
 
 </body>
