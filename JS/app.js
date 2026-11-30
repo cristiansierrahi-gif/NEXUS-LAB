@@ -40,16 +40,18 @@ function login() {
 }
 
 function saludo() {
-    document.addEventListener("DOMContentLoaded", () => {
-        const auth = sessionStorage.getItem("auth");
-        const nombreGuardado = sessionStorage.getItem("nombre");
-        const h2Nombre = document.getElementById("saludoUsuario");
+    const auth = sessionStorage.getItem("auth");
+    const nombreGuardado = sessionStorage.getItem("nombre");
+    const spanUsuario = document.getElementById("usuario");
 
-        if (auth !== "true") {
-            window,location.href = "login.html";
-            return;
-        }
-        if (h2Nombre && nombreGuardado) {
-            h2Nombre.textContent = "¡BIENVENIDO, ${nombreGuardado}!"
-        }
-    });
+    if (auth !== "true") {
+        window.location.href = "login.html";
+        return;
+    }
+
+    if (spanUsuario && nombreGuardado) {
+        spanUsuario.textContent = nombreGuardado;
+    }
+}
+
+saludo();
